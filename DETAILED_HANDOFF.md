@@ -92,6 +92,17 @@ new_version/vendor/dycast/src/core/request.ts
 new_version/vendor/dycast/src/core/util.ts
 ```
 
+dycast 来源：
+
+```text
+upstream: https://github.com/skmcj/dycast
+local:    new_version/vendor/dycast
+notice:   new_version/THIRD_PARTY_NOTICES.md
+```
+
+如果把项目发布到 `https://github.com/mekos2772/live-director`，必须保留 dycast
+引用和致谢。
+
 ## 3. 当前已完成能力
 
 ### 3.1 后端 API
@@ -694,4 +705,3 @@ getSignature()
 /socket proxy
 cookie / msToken / a_bogus
 ```
-

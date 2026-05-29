@@ -142,3 +142,21 @@ node --check app\static\music_overlay.js
 - 旧 `desktop-ui/` Qt 面板已不是当前主线，git 中处于删除态；当前面板是 `app/` + pywebview。
 - `vendor/dycast/vite.config.ts` 负责把项目根目录下的 `app/**` 暴露到 `/app/**`，这是为了让 dycast iframe 和主面板同源。
 - 本机检查发现 `localhost:5173` 可能卡住；当前代码和文档统一使用 `127.0.0.1:5173`。
+
+## 致谢 / Third-Party
+
+本项目的抖音弹幕采集侧基于开源项目
+[dycast](https://github.com/skmcj/dycast) 改造而来。dycast 提供了抖音直播间连接、
+protobuf 弹幕消息解析和转发能力；本项目在 `vendor/dycast` 中保留并本地修改它，
+用于接入 Live Director 的 `POST /ingest/dycast` 事件入口。
+
+当前本地修改主要包括：
+
+- headless collector 页面，用于被主面板 iframe 静默承载；
+- relay 适配，把 dycast 消息转发到 Live Director FastAPI；
+- Vite 同源挂载，把 `app/**` 暴露到 `/app/**`；
+- 新版/旧版隔离用的运行标记；
+- 房间解析失败时的调试信息增强。
+
+发布或同步到 `mekos2772/live-director` 时，请保留 `vendor/dycast` 的来源说明和
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

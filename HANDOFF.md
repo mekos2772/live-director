@@ -1,6 +1,7 @@
 # HANDOFF
 
 更详细的接手说明见：`DETAILED_HANDOFF.md`。
+第三方来源和致谢见：`THIRD_PARTY_NOTICES.md`。
 
 ## 2026-05-27 Update
 
