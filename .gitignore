@@ -1,0 +1,64 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+.python-version
+
+# --- Node (vendor/dycast) ---
+node_modules/
+*.tsbuildinfo
+.npm/
+.eslintcache
+
+# --- Build artifacts ---
+build/
+build2/
+build*/
+desktop-ui/build*/
+desktop-ui/CMakeFiles/
+desktop-ui/CMakeCache.txt
+desktop-ui/cmake_install.cmake
+*.obj
+*.pdb
+*.ilk
+vendor/dycast/dist/
+dist/
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Local secrets & runtime state ---
+.env
+.env.local
+.env.*.local
+storage/*
+!storage/settings.example.json
+.tmp/
+.claude/
+
+# --- Logs ---
+*.log
+*.err
+logs/
+
+# --- AI draft profiles ---
+data/action_profiles/*.draft.json
+
+# --- Test artifacts ---
+.coverage
+htmlcov/
+
+# --- Vendor fork（独立 git 仓库，后续看是否做 submodule）---
+vendor/

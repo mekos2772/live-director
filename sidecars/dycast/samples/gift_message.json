@@ -1,0 +1,12 @@
+{
+  "method": "WebcastGiftMessage",
+  "id": "gift-bridge-1",
+  "user": {
+    "id": "u99",
+    "name": "桥接观众"
+  },
+  "gift": {
+    "name": "小心心",
+    "count": 1
+  }
+}

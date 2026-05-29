@@ -1,0 +1,9 @@
+{
+  "method": "WebcastChatMessage",
+  "id": "chat-bridge-1",
+  "user": {
+    "id": "u100",
+    "name": "桥接评论"
+  },
+  "content": "主播你好呀"
+}

@@ -1,0 +1,9 @@
+{
+  "transport": "http",
+  "http_url": "http://127.0.0.1:8787/ingest/dycast",
+  "ws_url": "ws://127.0.0.1:8787/ws/dycast",
+  "auto_execute": true,
+  "voice": "Microsoft Huihui Desktop",
+  "rate": 0,
+  "volume": 100
+}

@@ -1,0 +1,71 @@
+{
+  "profile_name": "akari",
+  "model_name": "akari",
+  "model_id": "dc84093af2de4c048aeddc4d13ca46b0",
+  "actions": {
+    "idle": {
+      "hotkey_id": "fa0fa6d885da4711b3f58ec033c65c93",
+      "hotkey_name": "Remove Expressions",
+      "hotkey_type": "RemoveAllExpressions",
+      "file": "",
+      "tags": [
+        "reset"
+      ]
+    },
+    "nod": {
+      "hotkey_id": "f7bd40035a944eaf9e7189c459ce2cda",
+      "hotkey_name": "Anim Shake",
+      "hotkey_type": "TriggerAnimation",
+      "file": "Love.motion3.json",
+      "tags": [
+        "motion"
+      ]
+    },
+    "thinking": {
+      "hotkey_id": "ff841991588940069cde24032945138d",
+      "hotkey_name": "Eyes Cry",
+      "hotkey_type": "ToggleExpression",
+      "file": "EyesCry.exp3.json",
+      "tags": [
+        "expression"
+      ]
+    },
+    "happy_wave": {
+      "hotkey_id": "f7bd40035a944eaf9e7189c459ce2cda",
+      "hotkey_name": "Anim Shake",
+      "hotkey_type": "TriggerAnimation",
+      "file": "Love.motion3.json",
+      "tags": [
+        "motion"
+      ]
+    },
+    "thank_gift": {
+      "hotkey_id": "96e5ca1953a243e687449b18ed8a212b",
+      "hotkey_name": "Heart Eyes",
+      "hotkey_type": "ToggleExpression",
+      "file": "EyesLove.exp3.json",
+      "tags": [
+        "expression"
+      ]
+    },
+    "heart": {
+      "hotkey_id": "96e5ca1953a243e687449b18ed8a212b",
+      "hotkey_name": "Heart Eyes",
+      "hotkey_type": "ToggleExpression",
+      "file": "EyesLove.exp3.json",
+      "tags": [
+        "expression"
+      ]
+    },
+    "surprised": {
+      "hotkey_id": "a332cedf69d44fd89fd3983e28c554e5",
+      "hotkey_name": "Shock Motion",
+      "hotkey_type": "TriggerAnimation",
+      "file": "Shock.motion3.json",
+      "tags": [
+        "motion",
+        "visible"
+      ]
+    }
+  }
+}

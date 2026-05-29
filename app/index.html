@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Director</title>
+  <link rel="stylesheet" href="static/styles.css" />
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <header class="island" id="island">
+    <div class="island-left">
+      <div class="island-avatar">🌙</div>
+      <div class="island-meta">
+        <div class="island-title" id="islandTitle">Luna</div>
+        <div class="island-sub">
+          <span id="islandMode" class="mode-chip">assist</span>
+          <span class="dot-sep">·</span>
+          <span id="islandUptime" class="mono">00:00:00</span>
+        </div>
+      </div>
+    </div>
+    <div class="island-right">
+      <div class="lamp-row" id="systemLamps">
+        <div class="lamp" data-key="api"><i></i><span>API</span></div>
+        <div class="lamp" data-key="dycast"><i></i><span>Dycast</span></div>
+        <div class="lamp" data-key="tts"><i></i><span>TTS</span></div>
+        <div class="lamp" data-key="vts"><i></i><span>VTS</span></div>
+      </div>
+      <div class="lamp-row subtle" id="driverLamps">
+        <div class="lamp small" data-key="lipsync"><i></i><span>Lip</span></div>
+        <div class="lamp small" data-key="expression"><i></i><span>Expr</span></div>
+        <div class="lamp small" data-key="motion"><i></i><span>Mot</span></div>
+        <div class="lamp small" data-key="idle_breath"><i></i><span>Idle</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Row 1: Character card -->
+    <section class="card character" style="grid-area: char">
+      <div class="character-head">
+        <div class="avatar-large">🌙</div>
+        <div class="character-id">
+          <div class="character-name">Luna</div>
+          <div class="character-tag">本地虚拟主播</div>
+        </div>
+      </div>
+
+      <div class="kv-row">
+        <div class="k">当前模式</div>
+        <div class="v">
+          <span id="charMode" class="mode-chip large">assist</span>
+        </div>
+      </div>
+
+      <div class="kv-row">
+        <div class="k">当前动作</div>
+        <div class="v" id="charAction">—</div>
+      </div>
+
+      <div class="kv-row tts-row">
+        <div class="k">正在说</div>
+        <div class="v tts-bubble" id="charTts">（空闲）</div>
+      </div>
+
+      <div class="kv-row">
+        <div class="k">运行时间</div>
+        <div class="v mono large" id="charUptime">00:00:00</div>
+      </div>
+    </section>
+
+    <!-- Row 1: Mode picker -->
+    <section class="card mode-picker" style="grid-area: mode">
+      <div class="card-title">模式</div>
+      <div class="mode-options">
+        <button class="mode-card" data-mode="assist">
+          <div class="mode-icon" style="background: linear-gradient(135deg,#5e5ce6,#bf5af2)">✦</div>
+          <div class="mode-label">Assist</div>
+          <div class="mode-desc">主动陪聊 + 触发动作</div>
+        </button>
+        <button class="mode-card" data-mode="focus">
+          <div class="mode-icon" style="background: linear-gradient(135deg,#0a84ff,#5e5ce6)">◎</div>
+          <div class="mode-label">Focus</div>
+          <div class="mode-desc">仅高优先级响应</div>
+        </button>
+        <button class="mode-card" data-mode="silent">
+          <div class="mode-icon" style="background: linear-gradient(135deg,#3a3a3c,#1c1c1e)">◌</div>
+          <div class="mode-label">Silent</div>
+          <div class="mode-desc">静音，仅记录</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Row 1: Dycast connect -->
+    <section class="card dycast-panel" style="grid-area: dycast">
+      <div class="card-title">弹幕采集</div>
+      <div class="dycast-status" id="dycastStatus">
+        <span class="dot off"></span>
+        <span class="dycast-text">未连接</span>
+      </div>
+      <div class="input-row">
+        <input id="roomInput" type="text" inputmode="numeric" placeholder="房间号" />
+        <button id="dycastBtn" class="btn primary">连接</button>
+      </div>
+      <div class="dycast-meta" id="dycastMeta">—</div>
+    </section>
+
+    <!-- Row 2: Activity tabs (large) -->
+    <section class="card activity" style="grid-area: activity">
+      <div class="activity-head">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="messages">Messages</button>
+          <button class="tab" data-tab="decisions">Decisions</button>
+          <button class="tab" data-tab="outputs">Outputs</button>
+          <button class="tab" data-tab="viewers">Viewers</button>
+        </div>
+        <button id="clearActivity" class="btn ghost danger">清空 runtime</button>
+      </div>
+      <div class="feed" id="feed">
+        <div class="feed-empty">等待事件…</div>
+      </div>
+    </section>
+
+    <!-- Row 2: Jukebox -->
+    <section class="card jukebox" style="grid-area: juke">
+      <div class="card-title">
+        <span>点歌台</span>
+        <div class="title-actions">
+          <button id="jukeStart" class="btn ghost small" title="开始 / 继续">开始</button>
+          <button id="jukePause" class="btn ghost small" title="暂停">暂停</button>
+          <button id="jukeSkip" class="icon-btn" title="跳过">⏭</button>
+          <button id="jukeClear" class="icon-btn" title="清空">⌫</button>
+        </div>
+      </div>
+      <div class="now-playing" id="nowPlaying">
+        <div class="np-cover">♪</div>
+        <div class="np-meta">
+          <div class="np-title">未播放</div>
+          <div class="np-sub">点歌台空闲</div>
+        </div>
+      </div>
+      <div class="queue" id="queueList"></div>
+      <div class="input-row">
+        <input id="songInput" type="text" placeholder="手动加歌" />
+        <button id="songEnqueue" class="btn primary small">加入</button>
+      </div>
+    </section>
+
+    <!-- Row 3: Profile / Preset -->
+    <section class="card profiles" style="grid-area: profile">
+      <div class="card-title">
+        <span>Action Profile</span>
+        <button id="profileReload" class="icon-btn" title="重新加载">⟳</button>
+      </div>
+      <select id="profileSelect" class="select"></select>
+      <button id="buildProfile" class="btn ghost full">从当前 VTS 模型生成草稿</button>
+    </section>
+
+    <section class="card presets" style="grid-area: preset">
+      <div class="card-title">
+        <span>设置预设</span>
+        <button id="presetSave" class="icon-btn" title="保存当前设置为预设">＋</button>
+      </div>
+      <div class="preset-list" id="presetList"></div>
+    </section>
+  </main>
+
+  <!-- Floating settings button -->
+  <button id="openSettings" class="fab" aria-label="设置">⚙</button>
+
+  <!-- Settings drawer -->
+  <aside class="drawer" id="settingsDrawer" aria-hidden="true">
+    <div class="drawer-shade" data-close></div>
+    <div class="drawer-panel">
+      <header class="drawer-head">
+        <div class="drawer-title">设置</div>
+        <button class="icon-btn" data-close>✕</button>
+      </header>
+
+      <div class="drawer-tabs">
+        <button class="dtab active" data-dtab="ai">AI</button>
+        <button class="dtab" data-dtab="tts">TTS</button>
+        <button class="dtab" data-dtab="vts">VTS</button>
+        <button class="dtab" data-dtab="idle">Idle</button>
+        <button class="dtab" data-dtab="jukebox">点歌</button>
+      </div>
+
+      <div class="drawer-body">
+        <section class="dpanel active" data-dpanel="ai">
+          <label class="field"><span>Provider</span>
+            <select id="aiProvider">
+              <option value="mock">mock</option>
+              <option value="openai_compatible">openai_compatible</option>
+            </select>
+          </label>
+          <label class="field"><span>Model</span><input id="aiModel" type="text" /></label>
+          <label class="field"><span>Base URL</span><input id="aiBaseUrl" type="text" /></label>
+            <label class="field"><span>API Key</span><input id="aiApiKey" type="password" /></label>
+            <label class="field check-field"><span>Clear saved API key</span><input id="clearAiApiKey" type="checkbox" /></label>
+          <label class="field range-field"><span>Temperature <em id="aiTempVal">0.30</em></span>
+            <input id="aiTemperature" type="range" min="0" max="200" step="1" />
+          </label>
+          <label class="field range-field"><span>Max tokens <em id="aiMaxTokensVal">256</em></span>
+            <input id="aiMaxTokens" type="range" min="16" max="2048" step="16" />
+          </label>
+          <label class="field"><span>RPM 上限</span><input id="aiRpm" type="number" min="1" max="600" /></label>
+          <label class="field range-field"><span>Race delay <em id="aiRaceVal">3.0</em>s</span>
+            <input id="aiRaceDelay" type="range" min="0" max="100" step="1" />
+          </label>
+          <label class="field full"><span>Persona</span>
+            <textarea id="aiPersona" rows="6"></textarea>
+          </label>
+          <label class="toggle">
+            <input id="aiEnabled" type="checkbox" />
+            <span class="switch"></span>
+            <span>启用 AI</span>
+          </label>
+        </section>
+
+        <section class="dpanel" data-dpanel="tts">
+          <label class="field"><span>Provider</span>
+            <select id="ttsProvider">
+              <option value="windows_speech">windows_speech</option>
+              <option value="melo_local">melo_local</option>
+              <option value="supertonic_local">supertonic_local</option>
+              <option value="http_openai_compat">http_openai_compat</option>
+            </select>
+          </label>
+          <label class="field"><span>Voice</span>
+            <select id="ttsVoice"></select>
+          </label>
+          <button id="ttsReloadVoices" class="btn ghost small">刷新音色</button>
+          <label class="field range-field"><span>Rate <em id="ttsRateVal">0</em></span>
+            <input id="ttsRate" type="range" min="-10" max="10" step="1" />
+          </label>
+          <label class="field range-field"><span>Volume <em id="ttsVolumeVal">100</em></span>
+            <input id="ttsVolume" type="range" min="0" max="100" step="1" />
+          </label>
+          <label class="field"><span>TTS Model</span><input id="ttsModel" type="text" /></label>
+          <label class="field"><span>Base URL</span><input id="ttsBaseUrl" type="text" /></label>
+            <label class="field"><span>API Key</span><input id="ttsApiKey" type="password" /></label>
+            <label class="field check-field"><span>Clear saved API key</span><input id="clearTtsApiKey" type="checkbox" /></label>
+        </section>
+
+        <section class="dpanel" data-dpanel="vts">
+          <label class="field"><span>VTS WS URL</span><input id="vtsWsUrl" type="text" /></label>
+          <label class="field"><span>Dispatch Mode</span>
+            <select id="dispatchMode">
+              <option value="parallel">parallel</option>
+              <option value="tts_first">tts_first</option>
+              <option value="action_first">action_first</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="dpanel" data-dpanel="idle">
+          <label class="toggle">
+            <input id="idleMotionEnabled" type="checkbox" />
+            <span class="switch"></span>
+            <span>启用待机动作（摆头 / 眨眼 / 微动）</span>
+          </label>
+          <label class="toggle">
+            <input id="idleEnabled" type="checkbox" />
+            <span class="switch"></span>
+            <span>启用主动话题（冷场时自言自语）</span>
+          </label>
+          <label class="field"><span>主动话题间隔 (秒)</span><input id="idleInterval" type="number" min="10" max="3600" /></label>
+          <label class="field"><span>触发前最少静默 (秒)</span><input id="idleQuiet" type="number" min="5" max="3600" /></label>
+        </section>
+
+        <section class="dpanel" data-dpanel="jukebox">
+          <label class="field"><span>NetEase API URL</span><input id="neteaseUrl" type="text" placeholder="http://192.168.1.187:3210" /></label>
+          <label class="field"><span>本地 music 目录</span><input id="musicDir" type="text" /></label>
+        </section>
+      </div>
+
+      <footer class="drawer-foot">
+        <button id="saveSettings" class="btn primary full">保存设置</button>
+      </footer>
+    </div>
+  </aside>
+
+  <!-- Toast container -->
+  <div id="toasts" class="toasts"></div>
+
+  <!-- Hidden iframe driving dycast headless. JS sets its src to start/stop. -->
+  <iframe id="dycastFrame" title="dycast" aria-hidden="true"
+    style="position:fixed; width:1px; height:1px; left:-9999px; top:-9999px; border:0; opacity:0; pointer-events:none;"></iframe>
+
+  <script src="static/main.js"></script>
+</body>
+</html>
